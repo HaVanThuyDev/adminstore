@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { productService } from '../../services/productService';
@@ -38,7 +38,9 @@ import {
   Quote,
   Eye,
   ShoppingBag,
-  Users
+  Users,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
@@ -64,27 +66,51 @@ export const HomePage: React.FC = () => {
   }, []);
 
   const [selectedDemoProduct, setSelectedDemoProduct] = useState<Product | null>(null);
+  const productsScrollRef = useRef<HTMLDivElement>(null);
 
-  const techCategories = [
+  const scrollProducts = (direction: 'left' | 'right') => {
+    if (productsScrollRef.current) {
+      const scrollAmount = direction === 'left' ? -380 : 380;
+      productsScrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
+  const cardColorThemes = [
     {
-      group: 'Frontend Ecosystem',
-      icon: Code,
-      items: ['React 18+', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Redux / Zustand', 'Vite'],
+      bg: 'bg-[#FDF2F4]',
+      border: 'border-rose-100/90',
+      tag: 'text-rose-600',
+      highlight: 'MỚI'
     },
     {
-      group: 'Backend & Microservices',
-      icon: Server,
-      items: ['Java 21', 'Spring Boot 3', 'Node.js', 'NestJS', 'RESTful API', 'gRPC'],
+      bg: 'bg-[#EBF3FB]',
+      border: 'border-sky-100/90',
+      tag: 'text-sky-600',
+      highlight: 'PHỔ BIẾN'
     },
     {
-      group: 'Database & Caching',
-      icon: Database,
-      items: ['PostgreSQL', 'MySQL', 'Redis Cache', 'MongoDB', 'Elasticsearch'],
+      bg: 'bg-[#F0EFFE]',
+      border: 'border-indigo-100/90',
+      tag: 'text-indigo-600',
+      highlight: 'DOANH NGHIỆP'
     },
     {
-      group: 'DevOps & Cloud Infrastructure',
-      icon: Cloud,
-      items: ['Docker Container', 'Kubernetes', 'CI/CD Pipelines', 'AWS / DigitalOcean', 'Nginx'],
+      bg: 'bg-[#FEF7EC]',
+      border: 'border-amber-100/90',
+      tag: 'text-amber-700',
+      highlight: 'BÁN CHẠY'
+    },
+    {
+      bg: 'bg-[#ECFDF5]',
+      border: 'border-emerald-100/90',
+      tag: 'text-emerald-600',
+      highlight: 'ĐỘC QUYỀN'
+    },
+    {
+      bg: 'bg-[#F1F5F9]',
+      border: 'border-slate-200/90',
+      tag: 'text-slate-600',
+      highlight: 'TIÊU CHUẨN'
     },
   ];
 
@@ -178,7 +204,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-24 sm:space-y-32 overflow-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-6 sm:pt-12 pb-16">
+      <section className="relative pt-6 sm:pt-12 pb-16 font-hero">
         {/* Glow backdrop */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[1400px] h-[650px] bg-hero-glow pointer-events-none" />
 
@@ -189,59 +215,44 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-6 xl:col-span-6 space-y-6 sm:space-y-7"
+              className="lg:col-span-6 xl:col-span-6 flex flex-col items-start"
             >
-              {/* Eyebrow */}
-            
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[52px] font-black tracking-tight text-slate-900 leading-[1.2]">
-                <span className="block">Kiến tạo giải pháp số.</span>
-                <span className="text-gradient-primary block mt-1.5 sm:mt-2">
-                  Nâng tầm doanh nghiệp.
-                </span>
+              <h1 
+                className="font-bold text-[#0F172A] leading-[1.25] tracking-[-0.01em]"
+                style={{
+                  fontSize: 'clamp(2rem, 4vw, 3.25rem)',
+                  textWrap: 'balance',
+                }}
+              >
+                Kiến tạo giải pháp số cho{' '}
+                <span className="text-[#2563EB] whitespace-nowrap">doanh nghiệp.</span>
               </h1>
 
               {/* Description */}
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              <p className="font-normal text-[18px] sm:text-[20px] leading-[1.6] text-[#475569] max-w-[520px] mt-5 sm:mt-6">
                 Khám phá hệ sinh thái phần mềm do chúng tôi phát triển, giúp doanh nghiệp vận hành thông minh hơn, tối ưu quy trình và tăng tốc chuyển đổi số.
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button
-                  size="lg"
-                  variant="primary"
+              <div className="flex flex-wrap items-center gap-3.5 pt-6 sm:pt-7">
+                <button
+                  type="button"
                   onClick={() => navigate('/products')}
-                  icon={<ArrowRight className="w-5 h-5" />}
-                  iconPosition="right"
+                  className="h-[48px] px-6 rounded-[11px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[16px] font-semibold inline-flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]"
                 >
-                  Khám phá sản phẩm
-                </Button>
+                  <span>Khám phá sản phẩm</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-                <Button
-                  size="lg"
-                  variant="secondary"
+                <button
+                  type="button"
                   onClick={() => navigate('/contact')}
-                  icon={<Users className="w-4 h-4 text-cyan-400" />}
+                  className="h-[48px] px-6 rounded-[11px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[16px] font-semibold inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
                 >
-                  Trao đổi với chuyên gia
-                </Button>
-              </div>
-
-              {/* Capability highlights */}
-              <div className="pt-6 border-t border-slate-200 grid grid-cols-3 gap-4 text-xs max-w-xl">
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-slate-900">100%</div>
-                  <div className="text-slate-500 mt-0.5">Mã nguồn làm chủ</div>
-                </div>
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-cyan-400">Microservices</div>
-                  <div className="text-slate-500 mt-0.5">Kiến trúc sẵn sàng mở rộng</div>
-                </div>
-                <div>
-                  <div className="text-xl sm:text-2xl font-black text-emerald-400">&lt; 1s</div>
-                  <div className="text-slate-500 mt-0.5">Tốc độ tải tối ưu</div>
-                </div>
+                  <Users className="w-4 h-4 text-slate-500" />
+                  <span>Trao đổi với chuyên gia</span>
+                </button>
               </div>
             </motion.div>
 
@@ -334,109 +345,106 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. FEATURED PRODUCTS SECTION */}
+      {/* 3. FEATURED PRODUCTS SECTION - APPLE STORE CAROUSEL SLIDER */}
       <section className="relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+          {/* Header with Title and Scroll Controls */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+                <span className="text-[#881337]">Sản phẩm mới nhất.</span>{' '}
+                <span className="text-slate-500 font-normal">Đủ lựa chọn tuyệt diệu, tối ưu vận hành.</span>
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {products.map((product, index) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300 flex flex-col overflow-hidden group hover:-translate-y-1"
+            {/* Left / Right Carousel Navigation Controls */}
+            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollProducts('left')}
+                aria-label="Cuộn sang trái"
+                className="w-10 h-10 rounded-full bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
               >
-                {/* Visual Preview Header (Unique for each product!) */}
-                <div className="p-3.5 bg-slate-50/70 border-b border-slate-100">
-                  <SoftwarePreviewCard
-                    type={product.mockupType}
-                    previewImage={product.previewImage}
-                    name={product.name}
-                  />
-                </div>
-
-                {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    {/* Category & Badge */}
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider">
-                        {product.categoryName}
-                      </span>
-                      {product.featuredBadge && (
-                        <Badge variant={product.badgeVariant || 'primary'} size="sm">
-                          {product.featuredBadge}
-                        </Badge>
-                      )}
-                    </div>
-
-                    {/* Name & Tagline */}
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-cyan-400 transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs font-medium text-slate-500 mt-1 line-clamp-1">
-                      {product.tagline}
-                    </p>
-
-                    {/* Short Description */}
-                    <p className="text-sm text-slate-600 mt-3 line-clamp-2 leading-relaxed">
-                      {product.description}
-                    </p>
-
-                    {/* Tech Badges */}
-                    <div className="flex flex-wrap gap-1.5 mt-4">
-                      {product.techStack.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white text-slate-600 border border-slate-200"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Pricing and Action Buttons */}
-                  <div className="pt-4 border-t border-slate-200">
-                    <div className="flex items-baseline justify-between mb-4">
-                      <span className="text-xs text-slate-500">Giá đề xuất demo:</span>
-                      <span className="text-base font-extrabold text-slate-900">
-                        {Number(product.basePrice) > 0
-                          ? `${Math.round(Number(product.basePrice)).toLocaleString('vi-VN')} đ`
-                          : 'Liên hệ báo giá'}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => setSelectedDemoProduct(product)}
-                        icon={<Play className="w-3.5 h-3.5 text-accent" />}
-                      >
-                        Dùng thử
-                      </Button>
-
-                      <Button
-                        size="sm"
-                        variant="primary"
-                        onClick={() => navigate(`/products/${product.slug}`)}
-                        icon={<ArrowRight className="w-3.5 h-3.5" />}
-                        iconPosition="right"
-                      >
-                        Chi tiết
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollProducts('right')}
+                aria-label="Cuộn sang phải"
+                className="w-10 h-10 rounded-full bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
-          <div className="text-center mt-12">
+          {/* Horizontal Sliding Track */}
+          <div
+            ref={productsScrollRef}
+            className="flex gap-6 overflow-x-auto pb-6 pt-2 scroll-smooth snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {products.map((product, index) => {
+              const theme = cardColorThemes[index % cardColorThemes.length];
+              const priceFormatted = Number(product.basePrice) > 0
+                ? `Từ ${Math.round(Number(product.basePrice)).toLocaleString('vi-VN')} đ`
+                : 'Liên hệ tư vấn';
+
+              return (
+                <div
+                  key={product.id}
+                  onClick={() => navigate(`/products/${product.slug}`)}
+                  className={`w-[300px] sm:w-[350px] md:w-[380px] h-[480px] sm:h-[510px] flex-shrink-0 snap-start flex flex-col justify-between p-6 sm:p-7 rounded-[28px] border ${theme.bg} ${theme.border} shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group cursor-pointer overflow-hidden select-none`}
+                >
+                  {/* Top: Tag, Title, Price */}
+                  <div className="relative z-10">
+                    <span className={`text-[11px] font-bold uppercase tracking-wider ${theme.tag}`}>
+                      {product.featuredBadge || theme.highlight}
+                    </span>
+                    <h3 className="text-[22px] sm:text-[24px] font-bold text-slate-900 leading-snug mt-1 line-clamp-1 group-hover:text-blue-600 transition-colors">
+                      {product.name}
+                    </h3>
+                    <p className="text-sm font-medium text-slate-600 mt-1 line-clamp-2 leading-relaxed">
+                      {priceFormatted} {product.tagline ? `• ${product.tagline}` : ''}
+                    </p>
+                  </div>
+
+                  {/* Middle: Software Visual Artwork Canvas */}
+                  <div className="relative my-auto w-full pt-4 pb-2 flex items-center justify-center">
+                    <div className="w-full rounded-2xl overflow-hidden shadow-md border border-white/70 bg-white transform transition-transform duration-500 group-hover:scale-[1.03]">
+                      <SoftwarePreviewCard
+                        type={product.mockupType}
+                        previewImage={product.previewImage}
+                        name={product.name}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Bottom: Demo button and Circular Action Button */}
+                  <div className="relative z-10 pt-3 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedDemoProduct(product);
+                      }}
+                      className="px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-700 text-xs font-semibold shadow-xs border border-slate-200/80 hover:shadow-sm transition-all flex items-center gap-1.5"
+                    >
+                      <Play className="w-3 h-3 text-blue-600 fill-blue-600" />
+                      <span>Dùng thử</span>
+                    </button>
+
+                    {/* Circular Action Button like Apple Store Card */}
+                    <div className="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-md transition-all group-hover:bg-[#2563EB] group-hover:scale-110">
+                      <ChevronRight className="w-5 h-5 ml-0.5" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="text-center mt-10">
             <Button
               size="lg"
               variant="outline"
@@ -549,45 +557,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. TECHNOLOGY STACK SECTION */}
-      <section className="relative bg-slate-50/70 py-20 border-y border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {techCategories.map((group, i) => {
-              const Icon = group.icon;
-              return (
-                <div
-                  key={i}
-                  className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4"
-                >
-                  <div className="flex items-center gap-3 pb-3 border-b border-slate-200">
-                    <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-sm font-bold text-slate-900">{group.group}</h3>
-                  </div>
-
-                  <ul className="space-y-2">
-                    {group.items.map((tech) => (
-                      <li
-                        key={tech}
-                        className="text-xs text-slate-600 flex items-center gap-2 font-mono"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PROJECTS SHOWCASE SECTION */}
+      {/* 6. PROJECTS SHOWCASE SECTION */}
       <section className="relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           

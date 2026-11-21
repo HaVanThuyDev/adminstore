@@ -37,6 +37,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        hero: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'glow-primary': '0 0 25px -3px rgba(99, 102, 241, 0.45)',
