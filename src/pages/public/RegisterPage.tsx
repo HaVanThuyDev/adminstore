@@ -28,25 +28,30 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16 space-y-6">
+    <div className="max-w-md mx-auto px-4 py-16 space-y-6 text-white">
       <div className="text-center space-y-3">
         <div className="flex justify-center">
-          <img src="/logo.png" alt="2HT Logo" className="h-12 w-auto object-contain" />
+          <div className="w-12 h-12 rounded-2xl obsidian-tile flex items-center justify-center">
+            <svg viewBox="0 0 120 76" className="w-7 h-5 text-white" fill="currentColor">
+              <rect x="14" y="10" width="22" height="56" rx="2" />
+              <polygon points="46,66 74,66 106,24 92,10 66,44 66,10 46,10" />
+            </svg>
+          </div>
         </div>
-        <h1 className="text-2xl font-black text-slate-900">Đăng ký tài khoản Demo</h1>
-        <p className="text-xs text-slate-500">
+        <h1 className="text-2xl font-semibold text-white">Đăng ký tài khoản Demo</h1>
+        <p className="text-xs text-zinc-400">
           Tạo tài khoản thử nghiệm trên trình duyệt để theo dõi lịch sử đơn hàng.
         </p>
       </div>
 
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-md">
+      <div className="obsidian-tile rounded-[28px] p-6 sm:p-8 space-y-6">
         <DemoNoticeBadge
           variant="pill"
           message="Đăng ký cục bộ (Local Demo Mode)"
           className="w-full justify-center"
         />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
           <Input
             label="Họ và tên"
             required
@@ -87,9 +92,9 @@ export const RegisterPage: React.FC = () => {
           </Button>
         </form>
 
-        <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
+        <div className="text-center text-xs text-zinc-500 pt-2 border-t border-white/[0.08]">
           Đã có tài khoản?{' '}
-          <Link to="/login" className="text-primary hover:underline font-semibold">
+          <Link to="/login" className="text-[#6CE5FF] hover:underline font-medium">
             Đăng nhập tại đây
           </Link>
         </div>

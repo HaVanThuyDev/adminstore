@@ -35,9 +35,9 @@ export const CheckoutPage: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
-        <h2 className="text-2xl font-bold text-slate-900">Chưa có sản phẩm nào để thanh toán</h2>
-        <p className="text-slate-500 text-sm">Vui lòng chọn sản phẩm vào giỏ hàng trước khi đặt hàng.</p>
+      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4 text-white">
+        <h2 className="text-2xl font-semibold text-white">Chưa có sản phẩm nào để thanh toán</h2>
+        <p className="text-zinc-400 text-sm">Vui lòng chọn sản phẩm vào giỏ hàng trước khi đặt hàng.</p>
         <Button variant="primary" onClick={() => navigate('/products')}>
           Xem danh mục sản phẩm
         </Button>
@@ -95,26 +95,26 @@ export const CheckoutPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 text-white">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Link to="/" className="hover:text-cyan-400 transition-colors">
+      <div className="flex items-center gap-2 text-xs text-zinc-500">
+        <Link to="/" className="hover:text-[#6CE5FF] transition-colors">
           Trang chủ
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-        <Link to="/cart" className="hover:text-cyan-400 transition-colors">
+        <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+        <Link to="/cart" className="hover:text-[#6CE5FF] transition-colors">
           Giỏ hàng
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-        <span className="text-slate-900 font-medium">Thanh toán Demo</span>
+        <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+        <span className="text-zinc-200 font-medium">Thanh toán Demo</span>
       </div>
 
       {/* Demo Warning Banner */}
-      <div className="rounded-2xl bg-cyan-500/10 border border-cyan-500/25 p-4 sm:p-5 flex items-start gap-4 text-xs text-cyan-200">
-        <AlertCircle className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
+      <div className="rounded-2xl bg-[#6CE5FF]/[0.07] border border-[#6CE5FF]/25 p-4 sm:p-5 flex items-start gap-4 text-xs text-zinc-300">
+        <AlertCircle className="w-5 h-5 text-[#6CE5FF] flex-shrink-0 mt-0.5" />
         <div>
-          <div className="font-bold text-cyan-300 text-sm">CHẾ ĐỘ THANH TOÁN MÔ PHỎNG (DEMO ONLY)</div>
-          <p className="mt-1 leading-relaxed text-cyan-100/90">
+          <div className="font-semibold text-[#6CE5FF] text-sm">CHẾ ĐỘ THANH TOÁN MÔ PHỎNG (DEMO ONLY)</div>
+          <p className="mt-1 leading-relaxed text-zinc-300">
             Hệ thống đang hoạt động ở giai đoạn Frontend Demo. Khi nhấn nút đặt hàng, hệ thống sẽ lưu đơn hàng mô phỏng vào <strong>localStorage</strong> của trình duyệt và chuyển trạng thái thành <code>DEMO_PENDING</code>. Không có khoản tiền thật nào bị trừ và không yêu cầu thẻ tín dụng thật.
           </p>
         </div>
@@ -123,8 +123,8 @@ export const CheckoutPage: React.FC = () => {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Customer Information Form */}
         <div className="lg:col-span-7 space-y-8">
-          <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
-            <h2 className="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3">
+          <div className="obsidian-tile rounded-[28px] p-6 sm:p-8 space-y-6">
+            <h2 className="text-xl font-semibold text-white border-b border-white/[0.08] pb-3">
               1. Thông tin doanh nghiệp & khách hàng
             </h2>
 
@@ -182,8 +182,8 @@ export const CheckoutPage: React.FC = () => {
           </div>
 
           {/* Payment Method Selector */}
-          <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
-            <h2 className="text-xl font-bold text-slate-900 border-b border-slate-200 pb-3">
+          <div className="refraction-card rounded-[28px] p-6 sm:p-8 space-y-6">
+            <h2 className="text-xl font-semibold text-white border-b border-white/[0.08] pb-3">
               2. Phương thức thanh toán mô phỏng (Demo)
             </h2>
 
@@ -216,19 +216,23 @@ export const CheckoutPage: React.FC = () => {
                     onClick={() => setPaymentMethod(m.id as any)}
                     className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                       isSelected
-                        ? 'bg-primary/20 border-cyan-400 shadow-md'
-                        : 'bg-white border-slate-200 hover:border-slate-300'
+                        ? 'bg-[#6CE5FF]/10 border-[#6CE5FF]/60'
+                        : 'bg-white/[0.02] border-white/[0.08] hover:border-white/20'
                     }`}
                   >
-                    <div className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-cyan-400 bg-cyan-400' : 'border-slate-300'}`}>
-                      {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-slate-950" />}
+                    <div
+                      className={`mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center ${
+                        isSelected ? 'border-[#6CE5FF] bg-[#6CE5FF]' : 'border-white/25'
+                      }`}
+                    >
+                      {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-black" />}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-cyan-400" />
-                        <span className="text-sm font-bold text-slate-900">{m.title}</span>
+                        <Icon className="w-4 h-4 text-[#6CE5FF]" />
+                        <span className="text-sm font-semibold text-white">{m.title}</span>
                       </div>
-                      <p className="text-xs text-slate-500 mt-1">{m.desc}</p>
+                      <p className="text-xs text-zinc-400 mt-1">{m.desc}</p>
                     </div>
                   </div>
                 );
@@ -239,8 +243,8 @@ export const CheckoutPage: React.FC = () => {
 
         {/* Order Review & Submit */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 shadow-xl space-y-6 sticky top-28">
-            <h3 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-3">
+          <div className="refraction-card rounded-[28px] p-6 space-y-6 sticky top-28">
+            <h3 className="text-lg font-semibold text-white border-b border-white/[0.08] pb-3">
               Sản phẩm trong đơn ({items.length})
             </h3>
 
@@ -251,10 +255,10 @@ export const CheckoutPage: React.FC = () => {
                   className="flex items-center justify-between text-xs"
                 >
                   <div className="flex-1 pr-3">
-                    <div className="font-semibold text-slate-900 truncate">{item.productName}</div>
-                    <div className="text-slate-500 font-mono">SL: {item.quantity}</div>
+                    <div className="font-semibold text-white truncate">{item.productName}</div>
+                    <div className="text-zinc-500 font-mono">SL: {item.quantity}</div>
                   </div>
-                  <div className="font-bold text-cyan-400">
+                  <div className="font-bold text-[#6CE5FF]">
                     {item.price > 0
                       ? `${(item.price * item.quantity).toLocaleString('vi-VN')} đ`
                       : 'Báo giá'}
@@ -263,10 +267,10 @@ export const CheckoutPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="space-y-2 pt-4 border-t border-slate-200 text-xs">
-              <div className="flex justify-between text-slate-500">
+            <div className="space-y-2 pt-4 border-t border-white/[0.08] text-xs">
+              <div className="flex justify-between text-zinc-400">
                 <span>Tạm tính:</span>
-                <span className="text-slate-900 font-medium">{subtotal.toLocaleString('vi-VN')} đ</span>
+                <span className="text-white font-medium">{subtotal.toLocaleString('vi-VN')} đ</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-400 font-medium">
@@ -274,9 +278,9 @@ export const CheckoutPage: React.FC = () => {
                   <span>-{discount.toLocaleString('vi-VN')} đ</span>
                 </div>
               )}
-              <div className="flex justify-between text-base font-extrabold text-slate-900 pt-3 border-t border-slate-200">
+              <div className="flex justify-between text-base font-bold text-white pt-3 border-t border-white/[0.08]">
                 <span>Tổng thanh toán demo:</span>
-                <span className="text-cyan-400">{total.toLocaleString('vi-VN')} đ</span>
+                <span className="text-[#6CE5FF]">{total.toLocaleString('vi-VN')} đ</span>
               </div>
             </div>
 
@@ -290,7 +294,7 @@ export const CheckoutPage: React.FC = () => {
               Xác nhận & Tạo đơn hàng Demo
             </Button>
 
-            <div className="text-[11px] text-slate-500 text-center leading-relaxed">
+            <div className="text-[11px] text-zinc-500 text-center leading-relaxed">
               Bằng việc xác nhận, bạn đồng ý trải nghiệm quy trình đơn hàng mô phỏng phục vụ đánh giá năng lực phần mềm 2HT.
             </div>
           </div>

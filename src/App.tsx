@@ -15,13 +15,13 @@ export const App: React.FC = () => {
           <Toaster
             position="top-right"
             richColors
-            theme="light"
+            theme="dark"
             closeButton
             toastOptions={{
               style: {
-                background: '#FFFFFF',
-                borderColor: 'rgba(148, 163, 184, 0.25)',
-                color: '#1E293B',
+                background: '#0D0D12',
+                borderColor: 'rgba(255, 255, 255, 0.14)',
+                color: '#FFFFFF',
               },
             }}
           />

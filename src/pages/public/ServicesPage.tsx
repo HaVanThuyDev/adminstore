@@ -47,23 +47,23 @@ export const ServicesPage: React.FC = () => {
         description="Đội ngũ kỹ sư tại 2HT đồng hành cùng doanh nghiệp từ khâu ý tưởng, thiết kế kiến trúc đến triển khai vận hành thực tế."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {services.map((s, i) => {
           const Icon = s.icon;
           return (
             <div
               key={i}
-              className="p-8 rounded-2xl bg-white border border-slate-200/80 hover:border-primary/40 hover:shadow-xl transition-all space-y-4 shadow-sm flex flex-col justify-between"
+              className="p-8 rounded-[24px] refraction-card space-y-4 flex flex-col justify-between group"
             >
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-[#6CE5FF]/10 border border-[#6CE5FF]/25 text-[#6CE5FF] flex items-center justify-center">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900">{s.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{s.desc}</p>
+                <h3 className="text-xl font-semibold text-white">{s.title}</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">{s.desc}</p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100">
+              <div className="pt-4 border-t border-white/[0.08]">
                 <Button
                   size="sm"
                   variant="outline"

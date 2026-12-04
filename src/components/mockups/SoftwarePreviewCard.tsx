@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ArrowUpRight } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 export interface SoftwarePreviewCardProps {
   type: 'ecommerce' | 'residence' | 'business' | 'sales' | 'hrm' | 'finance';
@@ -14,7 +14,6 @@ const softwareMeta: Record<
     fallbackImage: string;
     urlPath: string;
     tag: string;
-    tagColor: string;
     accentGlow: string;
   }
 > = {
@@ -23,48 +22,42 @@ const softwareMeta: Record<
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
     urlPath: 'app.2ht.vn/ecommerce-hub',
     tag: 'E-Commerce Omnichannel',
-    tagColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
-    accentGlow: 'from-cyan-500/20 to-primary/10',
+    accentGlow: 'from-[#6CE5FF]/20 to-sky-500/10',
   },
   residence: {
     fallbackImage:
       'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
     urlPath: 'app.2ht.vn/smart-residence',
     tag: 'Smart Resident Portal',
-    tagColor: 'text-accent bg-accent/10 border-accent/30',
-    accentGlow: 'from-accent/20 to-primary/10',
+    accentGlow: 'from-[#6CE5FF]/20 to-blue-500/10',
   },
   business: {
     fallbackImage:
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
     urlPath: 'app.2ht.vn/erp-matrix',
     tag: 'Enterprise ERP & BPM',
-    tagColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30',
-    accentGlow: 'from-indigo-500/20 to-primary/10',
+    accentGlow: 'from-sky-400/20 to-indigo-500/10',
   },
   sales: {
     fallbackImage:
       'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
     urlPath: 'app.2ht.vn/sales-pipeline',
     tag: 'Sales & CRM 360°',
-    tagColor: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
-    accentGlow: 'from-amber-500/20 to-orange-500/10',
+    accentGlow: 'from-cyan-400/20 to-teal-500/10',
   },
   hrm: {
     fallbackImage:
       'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
     urlPath: 'app.2ht.vn/hrm-attendance',
     tag: 'Smart HRM & Payroll',
-    tagColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
-    accentGlow: 'from-emerald-500/20 to-teal-500/10',
+    accentGlow: 'from-emerald-400/20 to-cyan-500/10',
   },
   finance: {
     fallbackImage:
       'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80',
     urlPath: 'app.2ht.vn/finance-radar',
     tag: 'Cashflow Radar & Fiscal',
-    tagColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
-    accentGlow: 'from-cyan-500/20 to-emerald-500/10',
+    accentGlow: 'from-[#6CE5FF]/20 to-emerald-500/10',
   },
 };
 
@@ -86,11 +79,9 @@ export const SoftwarePreviewCard: React.FC<SoftwarePreviewCardProps> = ({
 
   return (
     <div
-      className={`w-full rounded-xl overflow-hidden border border-slate-300 bg-white shadow-2xl flex flex-col relative group/preview transition-all duration-300 hover:border-slate-400 ${className}`}
+      className={`w-full rounded-xl overflow-hidden border border-white/[0.1] bg-[#08080C] shadow-2xl flex flex-col relative group/preview transition-all duration-300 hover:border-[#6CE5FF]/35 ${className}`}
     >
-
-      {/* 2. Visual Product Screenshot Canvas */}
-      <div className="relative h-48 w-full overflow-hidden bg-white">
+      <div className="relative h-48 w-full overflow-hidden bg-black">
         <img
           src={imgSrc}
           alt={name || meta.tag}
@@ -100,30 +91,21 @@ export const SoftwarePreviewCard: React.FC<SoftwarePreviewCardProps> = ({
               setImgSrc(meta.fallbackImage);
             }
           }}
-          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-105"
+          className="w-full h-full object-cover object-top opacity-85 group-hover/preview:opacity-100 transition-all duration-700 ease-out group-hover/preview:scale-105"
           loading="lazy"
         />
 
-        {/* Gradient Scrim Overlay for Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-slate-950/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08080C] via-black/25 to-transparent pointer-events-none" />
 
-        {/* Subtle tech grid / glow overlay on hover */}
         <div
           className={`absolute inset-0 bg-gradient-to-tr ${meta.accentGlow} opacity-0 group-hover/preview:opacity-100 transition-opacity duration-500 pointer-events-none`}
         />
 
-        {/* Floating Tag Bottom Left */}
-        <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 backdrop-blur-md border border-slate-300 shadow-lg">
-          <Sparkles className="w-3 h-3 text-accent shrink-0 animate-pulse" />
-          <span className="text-[10px] font-bold text-slate-700 tracking-wide">
+        <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/[0.14]">
+          <Sparkles className="w-3 h-3 text-[#6CE5FF] shrink-0" />
+          <span className="text-[10px] font-medium text-zinc-200 tracking-wide">
             {previewImage && name ? name : meta.tag}
           </span>
-        </div>
-
-        {/* Preview hover button bottom right */}
-        <div className="absolute bottom-2.5 right-2.5 opacity-0 group-hover/preview:opacity-100 transition-all duration-300 transform translate-y-1 group-hover/preview:translate-y-0 flex items-center gap-1 px-2 py-0.5 rounded bg-primary/90 text-[10px] font-medium text-white shadow-md">
-          <span>Giao diện</span>
-          <ArrowUpRight className="w-3 h-3" />
         </div>
       </div>
     </div>

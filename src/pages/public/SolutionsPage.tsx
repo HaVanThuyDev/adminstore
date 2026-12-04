@@ -54,20 +54,20 @@ export const SolutionsPage: React.FC = () => {
           return (
             <div
               key={i}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/80 hover:border-primary/40 transition-all shadow-md hover:shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="p-8 sm:p-10 rounded-[28px] refraction-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-8 space-y-4">
-                <span className="text-xs font-bold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+                <span className="text-xs font-semibold text-[#6CE5FF] uppercase tracking-wider bg-[#6CE5FF]/10 px-3 py-1 rounded-full border border-[#6CE5FF]/25 inline-block">
                   {v.tag}
                 </span>
-                <h3 className="text-2xl font-bold text-slate-900">{v.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{v.desc}</p>
+                <h3 className="text-2xl font-semibold text-white">{v.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{v.desc}</p>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="text-xs text-slate-500 font-semibold self-center">Bao gồm:</span>
+                  <span className="text-xs text-zinc-500 font-medium self-center">Bao gồm:</span>
                   {v.products.map((p) => (
                     <span
                       key={p}
-                      className="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-primary"
+                      className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-medium text-[#6CE5FF]"
                     >
                       {p}
                     </span>
@@ -76,7 +76,7 @@ export const SolutionsPage: React.FC = () => {
               </div>
 
               <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-[#6CE5FF]/10 border border-[#6CE5FF]/25 text-[#6CE5FF] flex items-center justify-center">
                   <Icon className="w-8 h-8" />
                 </div>
                 <Button

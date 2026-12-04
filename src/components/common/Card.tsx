@@ -16,10 +16,12 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const variantStyles = {
-    glass: 'bg-background-card backdrop-blur-md border border-border',
-    solid: 'bg-background-secondary border border-border',
+    glass:
+      'bg-white/85 backdrop-blur-md border border-slate-200/80 dark:refraction-card dark:border-white/[0.11]',
+    solid:
+      'bg-slate-50 border border-slate-200/80 dark:bg-[#0B0B0F] dark:border-white/[0.1]',
     interactive:
-      'bg-background-card backdrop-blur-md border border-border hover:border-primary/40 hover:bg-background-hover transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 cursor-pointer',
+      'bg-white/85 backdrop-blur-md border border-slate-200/80 hover:border-indigo-400/50 hover:shadow-xl cursor-pointer transition-all duration-300 dark:refraction-card dark:refraction-sheen dark:hover:-translate-y-1',
   };
 
   return (
@@ -30,7 +32,7 @@ export const Card: React.FC<CardProps> = ({
       {...props}
     >
       {glow && (
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#6CE5FF]/15 rounded-full blur-3xl pointer-events-none" />
       )}
       {children}
     </motion.div>

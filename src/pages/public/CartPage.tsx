@@ -41,12 +41,12 @@ export const CartPage: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-6">
-        <div className="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 mx-auto">
+      <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-6 text-white">
+        <div className="w-20 h-20 rounded-full bg-white/[0.04] border border-white/[0.1] flex items-center justify-center text-zinc-400 mx-auto">
           <ShoppingBag className="w-10 h-10" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900">Giỏ hàng của bạn đang trống</h2>
-        <p className="text-sm text-slate-500 max-w-md mx-auto">
+        <h2 className="text-2xl font-semibold text-white">Giỏ hàng của bạn đang trống</h2>
+        <p className="text-sm text-zinc-400 max-w-md mx-auto">
           Bạn chưa chọn sản phẩm nào. Hãy khám phá hệ sinh thái giải pháp phần mềm của 2HT để trải nghiệm quy trình đặt hàng demo.
         </p>
         <div className="pt-2">
@@ -59,48 +59,48 @@ export const CartPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 text-white">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Link to="/" className="hover:text-cyan-400 transition-colors">
+      <div className="flex items-center gap-2 text-xs text-zinc-500">
+        <Link to="/" className="hover:text-[#6CE5FF] transition-colors">
           Trang chủ
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-        <span className="text-slate-900 font-medium">Giỏ hàng</span>
+        <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+        <span className="text-zinc-200 font-medium">Giỏ hàng</span>
       </div>
 
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+      <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900">Giỏ hàng của bạn</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-3xl font-semibold text-white">Giỏ hàng của bạn</h1>
+          <p className="text-xs text-zinc-400 mt-1">
             Kiểm tra các gói giải pháp phần mềm đã chọn trước khi tiến hành thanh toán demo.
           </p>
         </div>
         <button
           onClick={clearCart}
-          className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1.5 p-2 rounded-lg hover:bg-red-500/10 transition-colors font-medium border border-red-500/20"
+          className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-red-500/10 transition-colors font-medium border border-red-500/25"
         >
-          <Trash2 className="w-4 h-4" /> Làm rỗng giỏ
+          <Trash2 className="w-3.5 h-3.5" /> Làm rỗng giỏ
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Items Table */}
-        <div className="lg:col-span-8 bg-[#F8FAFC] border border-slate-200 rounded-2xl overflow-hidden shadow-xl">
-          <div className="divide-y divide-slate-200">
+        <div className="lg:col-span-8 refraction-card rounded-2xl overflow-hidden">
+          <div className="divide-y divide-white/[0.08]">
             {items.map((item) => (
               <div
                 key={`${item.productId}-${item.planId || 'def'}`}
                 className="p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
               >
                 <div className="flex-1">
-                  <h3 className="text-base font-bold text-slate-900">{item.productName}</h3>
+                  <h3 className="text-base font-semibold text-white">{item.productName}</h3>
                   {item.planName && (
-                    <span className="text-xs text-cyan-400 font-mono block mt-0.5">
+                    <span className="text-xs text-[#6CE5FF] font-mono block mt-0.5">
                       {item.planName}
                     </span>
                   )}
-                  <div className="text-sm font-semibold text-cyan-400 mt-2">
+                  <div className="text-sm font-medium text-[#6CE5FF] mt-2">
                     {item.price > 0
                       ? `${item.price.toLocaleString('vi-VN')} đ`
                       : 'Liên hệ báo giá'}
@@ -109,23 +109,23 @@ export const CartPage: React.FC = () => {
 
                 <div className="flex items-center gap-4 self-end sm:self-auto">
                   {item.price > 0 && (
-                    <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-1">
+                    <div className="flex items-center gap-2 bg-[#0D0D12] border border-white/[0.12] rounded-full p-1">
                       <button
                         onClick={() =>
                           updateQuantity(item.productId, item.planId, item.quantity - 1)
                         }
-                        className="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors shadow-xs"
+                        className="w-7 h-7 rounded-full bg-white/[0.05] hover:bg-white hover:text-black flex items-center justify-center text-zinc-300 transition-colors"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="text-xs font-mono font-bold text-slate-900 px-2">
+                      <span className="text-xs font-mono font-bold text-white px-2">
                         {item.quantity}
                       </span>
                       <button
                         onClick={() =>
                           updateQuantity(item.productId, item.planId, item.quantity + 1)
                         }
-                        className="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors shadow-xs"
+                        className="w-7 h-7 rounded-full bg-white/[0.05] hover:bg-white hover:text-black flex items-center justify-center text-zinc-300 transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -133,7 +133,7 @@ export const CartPage: React.FC = () => {
                   )}
 
                   <div className="text-right min-w-[120px]">
-                    <div className="text-base font-bold text-slate-900">
+                    <div className="text-base font-semibold text-white">
                       {item.price > 0
                         ? `${(item.price * item.quantity).toLocaleString('vi-VN')} đ`
                         : 'Báo giá'}
@@ -142,7 +142,7 @@ export const CartPage: React.FC = () => {
 
                   <button
                     onClick={() => removeFromCart(item.productId, item.planId)}
-                    className="text-slate-500 hover:text-red-400 p-2 rounded-lg hover:bg-red-500/10 transition-colors"
+                    className="text-zinc-500 hover:text-red-400 p-2 rounded-full hover:bg-red-500/10 transition-colors"
                     title="Xóa sản phẩm"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -155,14 +155,14 @@ export const CartPage: React.FC = () => {
 
         {/* Order Summary & Coupon */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 shadow-xl space-y-6">
-            <h3 className="text-lg font-bold text-slate-900 border-b border-slate-200 pb-3">
+          <div className="obsidian-tile rounded-[24px] p-6 space-y-6">
+            <h3 className="text-lg font-semibold text-white border-b border-white/[0.08] pb-3">
               Tóm tắt đơn hàng demo
             </h3>
 
             {/* Promo Form */}
-            <form onSubmit={handleApplyPromo} className="space-y-2">
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+            <form onSubmit={handleApplyPromo} className="space-y-2 relative z-10">
+              <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block">
                 Mã ưu đãi demo (VD: TECH2026)
               </label>
               <div className="flex gap-2">
@@ -171,7 +171,7 @@ export const CartPage: React.FC = () => {
                   value={inputCode}
                   onChange={(e) => setInputCode(e.target.value)}
                   placeholder="Nhập mã giảm giá..."
-                  className="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 uppercase placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="flex-1 bg-[#0D0D12] border border-white/[0.12] rounded-xl px-3 py-2 text-xs text-white uppercase placeholder-zinc-500 focus:outline-none focus:border-[#6CE5FF]/60 transition-colors"
                 />
                 <Button size="sm" variant="outline" type="submit">
                   Áp dụng
@@ -179,14 +179,14 @@ export const CartPage: React.FC = () => {
               </div>
 
               {promoCode && (
-                <div className="flex items-center justify-between text-xs text-emerald-400 bg-emerald-950/40 p-2 rounded-lg border border-emerald-800 mt-2">
+                <div className="flex items-center justify-between text-xs text-emerald-400 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/25 mt-2">
                   <span className="flex items-center gap-1.5 font-mono">
                     <Tag className="w-3.5 h-3.5" /> Đã áp dụng: {promoCode}
                   </span>
                   <button
                     type="button"
                     onClick={removePromoCode}
-                    className="text-slate-500 hover:text-red-400 text-[11px] underline"
+                    className="text-zinc-400 hover:text-red-400 text-[11px] underline"
                   >
                     Hủy
                   </button>
@@ -195,10 +195,10 @@ export const CartPage: React.FC = () => {
             </form>
 
             {/* Price Calculations */}
-            <div className="space-y-3 pt-4 border-t border-slate-200 text-sm">
-              <div className="flex justify-between text-slate-500">
+            <div className="space-y-3 pt-4 border-t border-white/[0.08] text-sm relative z-10">
+              <div className="flex justify-between text-zinc-400">
                 <span>Tạm tính:</span>
-                <span className="text-slate-900 font-medium">
+                <span className="text-white font-medium">
                   {subtotal.toLocaleString('vi-VN')} đ
                 </span>
               </div>
@@ -210,14 +210,14 @@ export const CartPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-zinc-400">
                 <span>VAT (Mô phỏng):</span>
                 <span>0 đ (Bao gồm)</span>
               </div>
 
-              <div className="flex justify-between text-lg font-extrabold text-slate-900 pt-4 border-t border-slate-200">
+              <div className="flex justify-between text-lg font-bold text-white pt-4 border-t border-white/[0.08]">
                 <span>Tổng cộng demo:</span>
-                <span className="text-cyan-400">{total.toLocaleString('vi-VN')} đ</span>
+                <span className="text-[#6CE5FF]">{total.toLocaleString('vi-VN')} đ</span>
               </div>
             </div>
 
@@ -232,7 +232,7 @@ export const CartPage: React.FC = () => {
               Tiến hành đặt hàng Demo
             </Button>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <DemoNoticeBadge
                 variant="subtle"
                 message="Đơn hàng mô phỏng thử nghiệm, không thu tiền thật."

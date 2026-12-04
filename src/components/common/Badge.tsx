@@ -16,35 +16,33 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
 }) => {
   const sizeStyles = {
-    sm: 'text-xs px-2 py-0.5',
-    md: 'text-xs px-2.5 py-1',
+    sm: 'text-xs px-2.5 py-0.5',
+    md: 'text-xs px-3 py-1',
   };
 
   const variantStyles = {
-    primary: 'bg-primary/10 text-primary-light border border-primary/30',
-    accent: 'bg-accent/10 text-accent border border-accent/30',
+    primary: 'bg-[#6CE5FF]/10 text-[#6CE5FF] border border-[#6CE5FF]/30',
+    accent: 'bg-sky-500/10 text-sky-400 border border-sky-400/30',
     success: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30',
     warning: 'bg-amber-500/10 text-amber-400 border border-amber-500/30',
-    neutral: 'bg-slate-100 text-slate-600 border border-slate-300',
-    outline: 'bg-transparent text-slate-600 border border-border',
+    neutral: 'bg-slate-100 text-slate-600 border border-slate-300 dark:bg-white/[0.06] dark:text-zinc-300 dark:border-white/[0.12]',
+    outline: 'bg-transparent text-slate-600 border border-slate-300 dark:text-zinc-400 dark:border-white/[0.14]',
   };
 
   const dotColors = {
-    primary: 'bg-primary',
-    accent: 'bg-accent',
+    primary: 'bg-[#6CE5FF]',
+    accent: 'bg-sky-400',
     success: 'bg-emerald-400',
     warning: 'bg-amber-400',
-    neutral: 'bg-slate-400',
-    outline: 'bg-slate-400',
+    neutral: 'bg-slate-400 dark:bg-zinc-400',
+    outline: 'bg-slate-400 dark:bg-zinc-400',
   };
 
   return (
     <span
       className={`inline-flex items-center gap-1.5 font-medium rounded-full ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
     >
-      {dot && (
-        <span className={`w-1.5 h-1.5 rounded-full ${dotColors[variant]} animate-pulse`} />
-      )}
+      {dot && <span className={`w-1.5 h-1.5 rounded-full ${dotColors[variant]} animate-pulse`} />}
       {children}
     </span>
   );

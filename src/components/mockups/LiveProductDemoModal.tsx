@@ -3,15 +3,14 @@ import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
 import { Product } from '../../types/product';
 import { toast } from 'sonner';
-import { 
-  Play, 
-  RefreshCw, 
-  CheckCircle, 
-  QrCode, 
-  Calculator, 
-  Send,
+import {
+  Play,
+  RefreshCw,
+  CheckCircle,
+  QrCode,
+  Calculator,
   Zap,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 
 interface LiveProductDemoModalProps {
@@ -35,8 +34,8 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
     setTimeout(() => {
       setIsRunning(false);
       setDemoState((prev) => ({ ...prev, [actionName]: true }));
-      toast.success(`MÃƒÂ´ phÃ¡Â»Âng thÃƒÂ nh cÃƒÂ´ng: ${actionName}`, {
-        description: 'DÃ¡Â»Â¯ liÃ¡Â»â€¡u demo Ã„â€˜ÃƒÂ£ Ã„â€˜Ã†Â°Ã¡Â»Â£c tÃƒÂ­nh toÃƒÂ¡n vÃƒÂ  Ã„â€˜Ã¡Â»â€œng bÃ¡Â»â„¢ trÃƒÂªn giao diÃ¡Â»â€¡n.',
+      toast.success(`Mô phỏng thành công: ${actionName}`, {
+        description: 'Dữ liệu demo đã được tính toán và đồng bộ trên giao diện.',
       });
     }, 700);
   };
@@ -46,18 +45,18 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
       case 'ecommerce':
         return (
           <div className="space-y-4">
-            <div className="bg-white border border-slate-200 p-4 rounded-xl">
-              <h4 className="text-sm font-semibold text-slate-900 mb-2 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-accent" /> MÃƒÂ´ phÃ¡Â»Âng Ã„â€˜Ã¡Â»â€œng bÃ¡Â»â„¢ tÃ¡Â»â€œn kho Ã„â€˜a kÃƒÂªnh
+            <div className="bg-white/[0.03] border border-white/[0.1] p-4 rounded-xl">
+              <h4 className="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                <Zap className="w-4 h-4 text-[#6CE5FF]" /> Mô phỏng đồng bộ tồn kho đa kênh
               </h4>
-              <p className="text-xs text-slate-500 mb-4">
-                ThÃ¡Â»Â­ nghiÃ¡Â»â€¡m cÃ†Â¡ chÃ¡ÂºÂ¿ Ã„â€˜Ã¡Â»â€œng bÃ¡Â»â„¢ tÃ¡Â»Â©c thÃƒÂ¬ khi cÃƒÂ³ 1 Ã„â€˜Ã†Â¡n hÃƒÂ ng mÃ¡Â»â€ºi phÃƒÂ¡t sinh tÃ¡Â»Â« TikTok Shop.
+              <p className="text-xs text-zinc-400 mb-4">
+                Thử nghiệm cơ chế đồng bộ tức thì khi có 1 đơn hàng mới phát sinh từ TikTok Shop.
               </p>
 
-              <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-slate-200 text-xs">
-                <span>TrÃ¡ÂºÂ¡ng thÃƒÂ¡i sÃƒÂ n: Shopee (150 SKU), TikTok (150 SKU)</span>
+              <div className="flex items-center justify-between p-3 bg-black/60 rounded-lg border border-white/[0.08] text-xs">
+                <span className="text-zinc-300">Trạng thái sàn: Shopee (150 SKU), TikTok (150 SKU)</span>
                 <span className="font-mono text-emerald-400">
-                  {demoState['sync_order'] ? 'Ã„ÂÃƒÂ£ Ã„â€˜Ã¡Â»â€œng bÃ¡Â»â„¢ -1 SKU' : 'SÃ¡ÂºÂµn sÃƒÂ ng'}
+                  {demoState['sync_order'] ? 'Đã đồng bộ -1 SKU' : 'Sẵn sàng'}
                 </span>
               </div>
 
@@ -69,7 +68,7 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
                   onClick={() => handleSimulateAction('sync_order')}
                   icon={<RefreshCw className="w-4 h-4" />}
                 >
-                  GiÃ¡ÂºÂ£ lÃ¡ÂºÂ­p phÃƒÂ¡t sinh Ã„â€˜Ã†Â¡n hÃƒÂ ng Shopee
+                  Giả lập phát sinh đơn hàng Shopee
                 </Button>
               </div>
             </div>
@@ -79,24 +78,26 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
       case 'residence':
         return (
           <div className="space-y-4">
-            <div className="bg-white border border-slate-200 p-4 rounded-xl">
-              <h4 className="text-sm font-semibold text-slate-900 mb-2 flex items-center gap-2">
-                <QrCode className="w-4 h-4 text-accent" /> MÃƒÂ´ phÃ¡Â»Âng sinh VietQR Ã„â€˜Ã¡Â»â„¢ng & gÃ¡ÂºÂ¡ch nÃ¡Â»Â£ tÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng
+            <div className="bg-white/[0.03] border border-white/[0.1] p-4 rounded-xl">
+              <h4 className="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                <QrCode className="w-4 h-4 text-[#6CE5FF]" /> Mô phỏng sinh VietQR động & gạch nợ tự động
               </h4>
-              <p className="text-xs text-slate-500 mb-4">
-                MÃƒÂ´ phÃ¡Â»Âng hÃƒÂ³a Ã„â€˜Ã†Â¡n phÃƒÂ­ dÃ¡Â»â€¹ch vÃ¡Â»Â¥ cÃ„Æ’n hÃ¡Â»â„¢ B12-05 vÃƒÂ  nhÃ¡ÂºÂ­n Webhook ngÃƒÂ¢n hÃƒÂ ng.
+              <p className="text-xs text-zinc-400 mb-4">
+                Mô phỏng hóa đơn phí dịch vụ căn hộ B12-05 và nhận Webhook ngân hàng.
               </p>
 
-              <div className="p-4 bg-white rounded-lg border border-slate-200 flex items-center justify-between text-xs">
+              <div className="p-4 bg-black/60 rounded-lg border border-white/[0.08] flex items-center justify-between text-xs">
                 <div>
-                  <div className="font-bold text-slate-900">CÃ„Æ’n hÃ¡Â»â„¢ B12-05 (ChÃ¡Â»Â§ hÃ¡Â»â„¢: TrÃ¡ÂºÂ§n VÃ„Æ’n Nam)</div>
-                  <div className="text-slate-500">PhÃƒÂ­ quÃ¡ÂºÂ£n lÃƒÂ½ thÃƒÂ¡ng 03/2026: 1,450,000 Ã„â€˜</div>
+                  <div className="font-bold text-white">Căn hộ B12-05 (Chủ hộ: Trần Văn Nam)</div>
+                  <div className="text-zinc-400">Phí quản lý tháng 03/2026: 1,450,000 đ</div>
                   <div className="text-emerald-400 mt-1">
-                    {demoState['pay_bill'] ? 'Ã¢Å“â€œ Ã„ÂÃƒÆ’ Ã„ÂÃ¡Â»ÂI SOÃƒÂT & GÃ¡ÂºÂ CH NÃ¡Â»Â¢ QUA WEBHOOK' : 'Ã¢â‚¬Â¢ Ã„Âang chÃ¡Â»Â thanh toÃƒÂ¡n'}
+                    {demoState['pay_bill']
+                      ? '✓ ĐÃ ĐỐI SOÁT & GẠCH NỢ QUA WEBHOOK'
+                      : '• Đang chờ thanh toán'}
                   </div>
                 </div>
-                <div className="w-16 h-16 bg-slate-100 rounded flex items-center justify-center border border-slate-300">
-                  <QrCode className="w-10 h-10 text-accent" />
+                <div className="w-16 h-16 bg-white/[0.06] rounded flex items-center justify-center border border-white/[0.12]">
+                  <QrCode className="w-10 h-10 text-[#6CE5FF]" />
                 </div>
               </div>
 
@@ -108,7 +109,7 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
                   onClick={() => handleSimulateAction('pay_bill')}
                   icon={<CheckCircle className="w-4 h-4" />}
                 >
-                  MÃƒÂ´ phÃ¡Â»Âng cÃ†Â° dÃƒÂ¢n quÃƒÂ©t mÃƒÂ£ VietQR thÃƒÂ nh cÃƒÂ´ng
+                  Mô phỏng cư dân quét mã VietQR thành công
                 </Button>
               </div>
             </div>
@@ -118,22 +119,22 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
       case 'hrm':
         return (
           <div className="space-y-4">
-            <div className="bg-white border border-slate-200 p-4 rounded-xl">
-              <h4 className="text-sm font-semibold text-slate-900 mb-2 flex items-center gap-2">
-                <Calculator className="w-4 h-4 text-cyan-400" /> MÃƒÂ´ phÃ¡Â»Âng chÃ¡ÂºÂ¥m cÃƒÂ´ng FaceID & tÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng tÃƒÂ­nh lÃ†Â°Ã†Â¡ng
+            <div className="bg-white/[0.03] border border-white/[0.1] p-4 rounded-xl">
+              <h4 className="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                <Calculator className="w-4 h-4 text-[#6CE5FF]" /> Mô phỏng chấm công FaceID & tự động tính lương
               </h4>
-              <p className="text-xs text-slate-500 mb-4">
-                KiÃ¡Â»Æ’m tra logic tÃƒÂ­nh cÃƒÂ´ng chuÃ¡ÂºÂ©n xÃƒÂ¡c kÃƒÂ¨m phÃ¡Â»Â¥ cÃ¡ÂºÂ¥p vÃƒÂ  giÃ¡ÂºÂ£m trÃ¡Â»Â« gia cÃ¡ÂºÂ£nh.
+              <p className="text-xs text-zinc-400 mb-4">
+                Kiểm tra logic tính công chuẩn xác kèm phụ cấp và giảm trừ gia cảnh.
               </p>
 
-              <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs space-y-1">
+              <div className="p-3 bg-black/60 rounded-lg border border-white/[0.08] text-xs space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">NhÃƒÂ¢n viÃƒÂªn: NguyÃ¡Â»â€¦n ThÃ¡Â»â€¹ ÃƒÂnh (KhÃ¡Â»â€˜i KÃ¡Â»Â¹ thuÃ¡ÂºÂ­t)</span>
-                  <span className="text-emerald-400">CÃƒÂ´ng: 22/22 NgÃƒÂ y</span>
+                  <span className="text-zinc-400">Nhân viên: Nguyễn Thị Ánh (Khối Kỹ thuật)</span>
+                  <span className="text-emerald-400">Công: 22/22 Ngày</span>
                 </div>
-                <div className="flex justify-between font-mono font-bold text-slate-900 pt-1 border-t border-slate-200">
-                  <span>LÃ†Â°Ã†Â¡ng thÃ¡Â»Â±c nhÃ¡ÂºÂ­n (Net):</span>
-                  <span className="text-cyan-400">24,850,000 Ã„â€˜</span>
+                <div className="flex justify-between font-mono font-bold text-white pt-1 border-t border-white/[0.08]">
+                  <span>Lương thực nhận (Net):</span>
+                  <span className="text-[#6CE5FF]">24,850,000 đ</span>
                 </div>
               </div>
 
@@ -145,7 +146,7 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
                   onClick={() => handleSimulateAction('calc_salary')}
                   icon={<Play className="w-4 h-4" />}
                 >
-                  TÃ¡ÂºÂ¡o vÃƒÂ  gÃ¡Â»Â­i phiÃ¡ÂºÂ¿u lÃ†Â°Ã†Â¡ng bÃ¡ÂºÂ£o mÃ¡ÂºÂ­t qua email
+                  Tạo và gửi phiếu lương bảo mật qua email
                 </Button>
               </div>
             </div>
@@ -155,17 +156,17 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
       default:
         return (
           <div className="space-y-4">
-            <div className="bg-white border border-slate-200 p-4 rounded-xl">
-              <h4 className="text-sm font-semibold text-slate-900 mb-2 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary-light" /> TrÃ¡ÂºÂ£i nghiÃ¡Â»â€¡m mÃƒÂ´i trÃ†Â°Ã¡Â»Âng Sandbox {product.name}
+            <div className="bg-white/[0.03] border border-white/[0.1] p-4 rounded-xl">
+              <h4 className="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#6CE5FF]" /> Trải nghiệm môi trường Sandbox {product.name}
               </h4>
-              <p className="text-xs text-slate-500 mb-4">
-                HÃ¡Â»â€¡ thÃ¡Â»â€˜ng Ã„â€˜ang hoÃ¡ÂºÂ¡t Ã„â€˜Ã¡Â»â„¢ng trong mÃƒÂ´i trÃ†Â°Ã¡Â»Âng Demo trÃ¡Â»Â±c tiÃ¡ÂºÂ¿p trÃƒÂªn trÃƒÂ¬nh duyÃ¡Â»â€¡t. BÃ¡ÂºÂ¡n cÃƒÂ³ thÃ¡Â»Æ’ kiÃ¡Â»Æ’m tra luÃ¡Â»â€œng phÃƒÂ¢n quyÃ¡Â»Ân vÃƒÂ  xuÃ¡ÂºÂ¥t bÃƒÂ¡o cÃƒÂ¡o.
+              <p className="text-xs text-zinc-400 mb-4">
+                Hệ thống đang hoạt động trong môi trường Demo trực tiếp trên trình duyệt. Bạn có thể kiểm tra luồng phân quyền và xuất báo cáo.
               </p>
 
-              <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs">
-                <div className="text-slate-600">CÃƒÂ´ng nghÃ¡Â»â€¡ vÃ¡ÂºÂ­n hÃƒÂ nh: {product.techStack.join(' Ã¢â‚¬Â¢ ')}</div>
-                <div className="text-emerald-400 font-mono mt-1">Ã¢Å“â€œ Ã„ÂÃƒÂ£ tÃ¡ÂºÂ£i dÃ¡Â»Â¯ liÃ¡Â»â€¡u mÃ¡ÂºÂ«u thÃƒÂ nh cÃƒÂ´ng</div>
+              <div className="p-3 bg-black/60 rounded-lg border border-white/[0.08] text-xs">
+                <div className="text-zinc-300">Công nghệ vận hành: {product.techStack.join(' • ')}</div>
+                <div className="text-emerald-400 font-mono mt-1">✓ Đã tải dữ liệu mẫu thành công</div>
               </div>
 
               <div className="mt-4 flex gap-2">
@@ -176,7 +177,7 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
                   onClick={() => handleSimulateAction('sandbox_run')}
                   icon={<Play className="w-4 h-4" />}
                 >
-                  ChÃ¡ÂºÂ¡y kÃ¡Â»â€¹ch bÃ¡ÂºÂ£n kiÃ¡Â»Æ’m thÃ¡Â»Â­ quy trÃƒÂ¬nh
+                  Chạy kịch bản kiểm thử quy trình
                 </Button>
               </div>
             </div>
@@ -191,21 +192,21 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
       onClose={onClose}
       title={
         <div className="flex items-center gap-2">
-          <span>TrÃ¡ÂºÂ£i nghiÃ¡Â»â€¡m Live Demo: {product.name}</span>
-          <span className="text-xs bg-accent/15 text-accent border border-accent/30 px-2 py-0.5 rounded-full font-normal">
+          <span>Trải nghiệm Live Demo: {product.name}</span>
+          <span className="text-xs bg-[#6CE5FF]/15 text-[#6CE5FF] border border-[#6CE5FF]/30 px-2.5 py-0.5 rounded-full font-normal">
             Sandbox
           </span>
         </div>
       }
-      subtitle="BÃ¡ÂºÂ£n demo tÃ†Â°Ã†Â¡ng tÃƒÂ¡c trÃ¡Â»Â±c tiÃ¡ÂºÂ¿p chÃ¡ÂºÂ¡y trÃƒÂªn frontend Ã„â€˜Ã¡Â»Æ’ khÃƒÂ¡ch hÃƒÂ ng trÃ¡ÂºÂ£i nghiÃ¡Â»â€¡m nghiÃ¡Â»â€¡p vÃ¡Â»Â¥."
+      subtitle="Bản demo tương tác trực tiếp chạy trên frontend để khách hàng trải nghiệm nghiệp vụ."
       maxWidth="xl"
     >
       <div className="space-y-4">
         {renderInteractiveContent()}
 
-        <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-          <span className="text-xs text-slate-500">
-            CÃ¡ÂºÂ§n triÃ¡Â»Æ’n khai bÃ¡ÂºÂ£n Ã„â€˜Ã¡ÂºÂ§y Ã„â€˜Ã¡Â»Â§ vÃ¡Â»â€ºi database thÃ¡Â»Â±c tÃ¡ÂºÂ¿ cho doanh nghiÃ¡Â»â€¡p?
+        <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-zinc-400">
+            Cần triển khai bản đầy đủ với database thực tế cho doanh nghiệp?
           </span>
           <Button
             size="sm"
@@ -215,7 +216,7 @@ export const LiveProductDemoModal: React.FC<LiveProductDemoModalProps> = ({
               window.location.href = '/contact';
             }}
           >
-            Ã„ÂÃ„Æ’ng kÃƒÂ½ tÃ†Â° vÃ¡ÂºÂ¥n chuyÃƒÂªn sÃƒÂ¢u
+            Đăng ký tư vấn chuyên sâu
           </Button>
         </div>
       </div>

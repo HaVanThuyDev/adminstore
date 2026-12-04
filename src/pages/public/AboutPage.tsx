@@ -40,29 +40,29 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20 text-white">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-slate-500">
-        <Link to="/" className="hover:text-primary transition-colors">
+      <div className="flex items-center gap-2 text-xs text-zinc-500">
+        <Link to="/" className="hover:text-[#6CE5FF] transition-colors">
           Trang chủ
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-        <span className="text-slate-900 font-medium">Giới thiệu 2HT</span>
+        <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+        <span className="text-zinc-200 font-medium">Giới thiệu 2HT</span>
       </div>
 
       {/* Hero About */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <span className="text-xs font-bold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+          <span className="text-xs font-semibold text-[#6CE5FF] uppercase tracking-wider bg-[#6CE5FF]/10 px-3.5 py-1 rounded-full border border-[#6CE5FF]/25 inline-block">
             Về chúng tôi
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black text-slate-900 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white leading-tight">
             2HT Information Technology
           </h1>
-          <p className="text-lg text-primary font-semibold">
+          <p className="text-lg text-[#6CE5FF] font-medium">
             “{settings.slogan}”
           </p>
-          <p className="text-slate-600 text-base leading-relaxed">
+          <p className="text-zinc-400 text-base leading-relaxed">
             Được thành lập với sứ mệnh tiên phong kiến tạo các giải pháp phần mềm chất lượng cao cho thị trường Việt Nam và khu vực, 2HT Information Technology tập trung nghiên cứu các nền tảng SaaS hiện đại: Quản trị cư dân số, Thương mại điện tử đa kênh, ERP doanh nghiệp và Hệ thống chấm công nhân sự thông minh.
           </p>
           <div className="pt-2">
@@ -78,17 +78,17 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-3xl bg-white border border-slate-200/80 p-8 space-y-6 shadow-xl relative glow-border">
-          <h3 className="text-xl font-bold text-slate-900 border-b border-slate-100 pb-4">
+        <div className="lg:col-span-5 rounded-[28px] obsidian-tile p-8 space-y-6">
+          <h3 className="text-xl font-semibold text-white border-b border-white/[0.08] pb-4">
             Tầm nhìn & Sứ mệnh cốt lõi
           </h3>
-          <div className="space-y-4 text-xs text-slate-600 leading-relaxed">
+          <div className="space-y-4 text-xs text-zinc-400 leading-relaxed">
             <p>
-              <strong className="text-primary block mb-1 font-bold">Tầm nhìn:</strong>
+              <strong className="text-[#6CE5FF] block mb-1 font-semibold">Tầm nhìn:</strong>
               Trở thành đơn vị công nghệ hàng đầu về phát triển giải pháp phần mềm doanh nghiệp tự chủ tại Việt Nam, mang đến trải nghiệm phần mềm chuẩn quốc tế.
             </p>
             <p>
-              <strong className="text-accent block mb-1 font-bold">Sứ mệnh:</strong>
+              <strong className="text-sky-400 block mb-1 font-semibold">Sứ mệnh:</strong>
               Giúp 10,000+ doanh nghiệp số hóa vận hành thành công, tiết kiệm hàng triệu giờ làm việc thủ công và bứt phá doanh thu.
             </p>
           </div>
@@ -103,19 +103,19 @@ export const AboutPage: React.FC = () => {
           description="Chúng tôi tin rằng phần mềm xuất sắc phải đáp ứng hài hòa giữa tốc độ, độ ổn định và trải nghiệm người dùng."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {values.map((v, i) => {
             const Icon = v.icon;
             return (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-primary/40 hover:shadow-lg transition-all space-y-3"
+                className="p-6 rounded-2xl refraction-card space-y-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#6CE5FF]/10 border border-[#6CE5FF]/25 text-[#6CE5FF] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{v.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{v.desc}</p>
+                <h3 className="text-base font-semibold text-white">{v.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{v.desc}</p>
               </div>
             );
           })}
