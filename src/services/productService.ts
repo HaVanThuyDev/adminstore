@@ -5,9 +5,32 @@ import { apiClient } from './apiClient';
 
 let inFlightProductFetch: Promise<Product[]> | null = null;
 
+const defaultImageById = new Map(
+  initialProducts.map((p) => [p.id, { previewImage: p.previewImage, screenshots: p.screenshots }])
+);
+
+const syncDefaultProductImages = (items: Product[]): Product[] => {
+  return items.map((item) => {
+    const defaults = defaultImageById.get(item.id);
+    if (!defaults) return item;
+    const isLegacyUnsplash =
+      !item.previewImage || item.previewImage.includes('images.unsplash.com');
+    const hasLegacyScreenshots =
+      !item.screenshots?.length ||
+      item.screenshots.some((src) => src.includes('images.unsplash.com'));
+    if (!isLegacyUnsplash && !hasLegacyScreenshots) return item;
+    return {
+      ...item,
+      previewImage: isLegacyUnsplash ? defaults.previewImage : item.previewImage,
+      screenshots: hasLegacyScreenshots ? defaults.screenshots : item.screenshots,
+    };
+  });
+};
+
 export const productService = {
   getAll(): Product[] {
-    return storage.get<Product[]>(STORAGE_KEYS.PRODUCTS, initialProducts);
+    const cached = storage.get<Product[]>(STORAGE_KEYS.PRODUCTS, initialProducts);
+    return syncDefaultProductImages(cached);
   },
 
   async fetchAll(): Promise<Product[]> {
@@ -19,8 +42,9 @@ export const productService = {
       try {
         const data = await apiClient.get<Product[]>('/products?all=true');
         if (Array.isArray(data) && data.length > 0) {
-          storage.set(STORAGE_KEYS.PRODUCTS, data);
-          return data;
+          const synced = syncDefaultProductImages(data);
+          storage.set(STORAGE_KEYS.PRODUCTS, synced);
+          return synced;
         }
       } catch (e) {
         console.warn('Backend chưa sẵn sàng, dùng cache local');

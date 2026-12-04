@@ -16,10 +16,10 @@ export const initialProducts: Product[] = [
     badgeVariant: 'primary',
     hasLiveDemo: true,
     mockupType: 'ecommerce',
-    previewImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    previewImage: '/products/product-1.jpg',
     screenshots: [
-      'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80'
+      '/products/product-1.jpg',
+      '/products/product-2.jpg'
     ],
     features: [
       {
@@ -93,10 +93,10 @@ export const initialProducts: Product[] = [
     badgeVariant: 'accent',
     hasLiveDemo: true,
     mockupType: 'residence',
-    previewImage: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+    previewImage: '/products/product-2.jpg',
     screenshots: [
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80'
+      '/products/product-2.jpg',
+      '/products/product-3.jpg'
     ],
     features: [
       {
@@ -166,9 +166,9 @@ export const initialProducts: Product[] = [
     badgeVariant: 'primary',
     hasLiveDemo: true,
     mockupType: 'business',
-    previewImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    previewImage: '/products/product-3.jpg',
     screenshots: [
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80'
+      '/products/product-3.jpg'
     ],
     features: [
       {
@@ -238,9 +238,9 @@ export const initialProducts: Product[] = [
     badgeVariant: 'warning',
     hasLiveDemo: true,
     mockupType: 'sales',
-    previewImage: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+    previewImage: '/products/product-4.jpg',
     screenshots: [
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80'
+      '/products/product-4.jpg'
     ],
     features: [
       {
@@ -309,9 +309,9 @@ export const initialProducts: Product[] = [
     badgeVariant: 'accent',
     hasLiveDemo: true,
     mockupType: 'hrm',
-    previewImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+    previewImage: '/products/product-5.jpg',
     screenshots: [
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80'
+      '/products/product-5.jpg'
     ],
     features: [
       {
@@ -380,9 +380,9 @@ export const initialProducts: Product[] = [
     badgeVariant: 'primary',
     hasLiveDemo: true,
     mockupType: 'finance',
-    previewImage: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80',
+    previewImage: '/products/product-6.jpg',
     screenshots: [
-      'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80'
+      '/products/product-6.jpg'
     ],
     features: [
       {

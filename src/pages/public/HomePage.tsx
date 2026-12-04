@@ -53,18 +53,12 @@ export const HomePage: React.FC = () => {
 
   // Fallback tech preview images per product type
   const fallbackPreviewMap: Record<string, string> = {
-    ecommerce:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-    residence:
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    business:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
-    sales:
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
-    hrm:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
-    finance:
-      'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80',
+    ecommerce: '/products/product-1.jpg',
+    residence: '/products/product-2.jpg',
+    business: '/products/product-3.jpg',
+    sales: '/products/product-4.jpg',
+    hrm: '/products/product-5.jpg',
+    finance: '/products/product-6.jpg',
   };
 
   const categories = [
@@ -347,7 +341,7 @@ export const HomePage: React.FC = () => {
             </button>
 
             {/* Stable-keyed Sliding Stage: cards smoothly glide between slots on every step */}
-            <div className="relative w-full h-[465px] sm:h-[495px] flex items-center justify-center overflow-hidden">
+            <div className="relative w-full h-[505px] sm:h-[550px] flex items-center justify-center overflow-hidden">
               {products.map((product, idx) => {
                 const len = products.length;
                 let offset = idx - activeProductIdx;
@@ -365,7 +359,7 @@ export const HomePage: React.FC = () => {
                   fallbackPreviewMap[product.mockupType] ||
                   fallbackPreviewMap.ecommerce;
 
-                const translateX = offset * 370;
+                const translateX = offset * 365;
 
                 return (
                   <motion.div
@@ -395,7 +389,7 @@ export const HomePage: React.FC = () => {
                       zIndex: isCenter ? 25 : isSide ? 15 : isEdge ? 5 : 0,
                       pointerEvents: isHidden ? 'none' : 'auto',
                     }}
-                    className={`absolute w-[310px] sm:w-[350px] rounded-[24px] p-4 flex flex-col justify-between cursor-pointer select-none refraction-sheen overflow-hidden transition-colors duration-300 ${
+                    className={`absolute w-[300px] sm:w-[340px] rounded-[24px] p-4 flex flex-col justify-between cursor-pointer select-none refraction-sheen overflow-hidden transition-colors duration-300 ${
                       isCenter
                         ? 'bg-[#111420] border border-[#6CE5FF]/35 shadow-[0_24px_75px_-12px_rgba(0,0,0,0.92),0_0_48px_-14px_rgba(108,229,255,0.28)]'
                         : 'bg-[#0C0E14] border border-white/[0.08] hover:border-white/[0.18]'
@@ -408,8 +402,8 @@ export const HomePage: React.FC = () => {
                       </span>
                     </div>
 
-                    {/* High-Tech Software Screenshot Viewport (expanded tall viewport) */}
-                    <div className="relative h-[300px] sm:h-[335px] w-full rounded-2xl overflow-hidden border border-white/[0.1] bg-[#06070B] group/view">
+                    {/* Portrait-Balanced High-Tech Artwork Viewport */}
+                    <div className="relative h-[340px] sm:h-[385px] w-full rounded-2xl overflow-hidden border border-white/[0.1] bg-[#06070B] group/view">
                       <img
                         src={imgSource}
                         alt={product.name}
@@ -417,13 +411,13 @@ export const HomePage: React.FC = () => {
                           e.currentTarget.src =
                             fallbackPreviewMap[product.mockupType] || fallbackPreviewMap.ecommerce;
                         }}
-                        className={`w-full h-full object-cover object-top transition-transform duration-700 ${
-                          isCenter ? 'animate-tech-pan opacity-95' : 'opacity-75 group-hover/view:scale-105'
+                        className={`w-full h-full object-cover object-[50%_42%] transition-transform duration-700 ${
+                          isCenter ? 'animate-tech-pan opacity-100' : 'opacity-80 group-hover/view:scale-105'
                         }`}
                       />
 
-                      {/* Tech Dark Gradient Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#080A10] via-transparent to-black/20 pointer-events-none" />
+                      {/* Subtle Bottom Dark Gradient Overlay preserving artwork vibrancy */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080A10]/75 via-transparent to-transparent pointer-events-none" />
 
                       {/* Holographic Laser Cyan Scanline Sweep on active center card */}
                       {isCenter && (

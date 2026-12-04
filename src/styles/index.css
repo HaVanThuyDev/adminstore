@@ -318,28 +318,28 @@
       opacity: 0;
     }
     15% {
-      opacity: 0.85;
+      opacity: 0.75;
     }
     85% {
-      opacity: 0.85;
+      opacity: 0.75;
     }
     100% {
-      transform: translateY(380%);
+      transform: translateY(580%);
       opacity: 0;
     }
   }
 
   .animate-tech-scan {
-    animation: techScan 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: techScan 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   /* Subtle slow Ken Burns viewport motion for active software preview */
   @keyframes techPan {
     0%, 100% {
-      transform: scale(1.02) translateY(0px);
+      transform: scale(1.0) translateY(0px);
     }
     50% {
-      transform: scale(1.08) translateY(-6px);
+      transform: scale(1.05) translateY(-3px);
     }
   }
 
